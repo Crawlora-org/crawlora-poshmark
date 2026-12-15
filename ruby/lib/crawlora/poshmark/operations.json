@@ -1,0 +1,328 @@
+{
+  "platform": "poshmark",
+  "operationCount": 8,
+  "operationIds": [
+    "poshmark-brand",
+    "poshmark-brands",
+    "poshmark-categories",
+    "poshmark-category",
+    "poshmark-closet",
+    "poshmark-listing",
+    "poshmark-search",
+    "poshmark-trend"
+  ],
+  "methods": {
+    "brand": "poshmark-brand",
+    "brands": "poshmark-brands",
+    "categories": "poshmark-categories",
+    "category": "poshmark-category",
+    "closet": "poshmark-closet",
+    "listing": "poshmark-listing",
+    "search": "poshmark-search",
+    "trend": "poshmark-trend"
+  },
+  "operations": {
+    "poshmark-brand": {
+      "id": "poshmark-brand",
+      "method": "GET",
+      "path": "/poshmark/brand/{name}",
+      "pathParams": [
+        "name"
+      ],
+      "queryParams": [
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Poshmark brand name, matching the path segment of a /brand/{name} URL",
+          "in": "path",
+          "name": "name",
+          "required": true,
+          "type": "string",
+          "x-example": "Nike"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "poshmark-brands": {
+      "id": "poshmark-brands",
+      "method": "GET",
+      "path": "/poshmark/brands",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "poshmark-categories": {
+      "id": "poshmark-categories",
+      "method": "GET",
+      "path": "/poshmark/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "poshmark-category": {
+      "id": "poshmark-category",
+      "method": "GET",
+      "path": "/poshmark/category/{path}",
+      "pathParams": [
+        "path"
+      ],
+      "queryParams": [
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Poshmark category path segment, e.g. Women-Shoes, Men-Shirts",
+          "in": "path",
+          "name": "path",
+          "required": true,
+          "type": "string",
+          "x-example": "Women-Shoes"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "poshmark-closet": {
+      "id": "poshmark-closet",
+      "method": "GET",
+      "path": "/poshmark/closet/{username}",
+      "pathParams": [
+        "username"
+      ],
+      "queryParams": [
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Poshmark seller username, the path segment of a /closet/{username} URL",
+          "in": "path",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "maltimar"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "poshmark-listing": {
+      "id": "poshmark-listing",
+      "method": "GET",
+      "path": "/poshmark/listing/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Poshmark listing id, the trailing id segment of a /listing/{slug}-{id} URL",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "6a3fed1de9c77df92e2c0cc6"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "poshmark-search": {
+      "id": "poshmark-search",
+      "method": "GET",
+      "path": "/poshmark/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "department",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "size",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "price",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text keyword search",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "nike jacket"
+        },
+        {
+          "description": "Department filter, e.g. Women, Men, Kids",
+          "in": "query",
+          "name": "department",
+          "type": "string",
+          "x-example": "Men"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Size filter, repeatable (size=M&size=L matches either), using the size labels listings carry (XS, S, M, L, XL, OS, 6, 10). An unknown label matches nothing. Applies to the first page and to max_id pages",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "size",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Price range in whole dollars as min-max, repeatable (price=0-25&price=25-50). First page only: with max_id it returns 400 because the pagination API ignores price",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "price",
+          "type": "array"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "poshmark-trend": {
+      "id": "poshmark-trend",
+      "method": "GET",
+      "path": "/poshmark/trend/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "max_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Poshmark trend/showroom id, the trailing id segment of a /trend/{slug}-{id} URL",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "964e80193927e69b518f631b"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+          "in": "query",
+          "name": "max_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

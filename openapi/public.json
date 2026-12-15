@@ -1,0 +1,1366 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.BrandDirectoryEntry": {
+      "properties": {
+        "aliases": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-brands.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "example": "4be6779b4630c50002000039",
+          "type": "string"
+        },
+        "logo_url": {
+          "type": "string"
+        },
+        "name": {
+          "example": "Nike",
+          "type": "string"
+        },
+        "slug": {
+          "example": "Nike",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.BrandResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-brand.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/poshmark.Listing"
+          },
+          "type": "array"
+        },
+        "next_max_id": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 210000,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.BrandsResponse": {
+      "properties": {
+        "brands": {
+          "items": {
+            "$ref": "#/definitions/poshmark.BrandDirectoryEntry"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-brands.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 29887,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.CategoriesResponse": {
+      "properties": {
+        "departments": {
+          "items": {
+            "$ref": "#/definitions/poshmark.DepartmentTaxonomy"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.CategoryResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-category.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "has_more": {
+          "description": "Whether more listings are available after this page.",
+          "example": true,
+          "type": "boolean"
+        },
+        "listings": {
+          "description": "Listings on this page of the category.",
+          "items": {
+            "$ref": "#/definitions/poshmark.Listing"
+          },
+          "type": "array"
+        },
+        "next_max_id": {
+          "description": "Cursor to pass as `max_id` to get the next page. Omitted on the last page.",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "total": {
+          "description": "Total number of listings Poshmark reports for the category.",
+          "example": 84000,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.CategoryTaxonomyEntry": {
+      "properties": {
+        "id": {
+          "example": "00268975d97b4e80ef00a955",
+          "type": "string"
+        },
+        "name": {
+          "example": "Shoes",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path is the exact value the category endpoint's path parameter\nexpects, e.g. \"Women-Shoes\".",
+          "example": "Women-Shoes",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.ClosetResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-closet.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/poshmark.Listing"
+          },
+          "type": "array"
+        },
+        "next_max_id": {
+          "type": "string"
+        },
+        "seller": {
+          "$ref": "#/definitions/poshmark.Seller"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total_count": {
+          "example": 107,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.Comment": {
+      "properties": {
+        "comment": {
+          "description": "Text of the comment as posted on the listing.",
+          "example": "Hi can you tell me the width of the waist?",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Time the comment was posted, in ISO 8601 with a UTC offset.",
+          "example": "2026-07-05T09:28:09-07:00",
+          "type": "string"
+        },
+        "creator_full_name": {
+          "description": "Display name of the member who wrote the comment.",
+          "example": "Jen Muston",
+          "type": "string"
+        },
+        "creator_picture_url": {
+          "description": "Profile picture URL of the member who wrote the comment.",
+          "type": "string"
+        },
+        "creator_username": {
+          "description": "Username of the member who wrote the comment.",
+          "example": "muvlax20",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-listing.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "id": {
+          "description": "Poshmark comment id.",
+          "example": "6a4a86191fea02ce69f41484",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.DepartmentTaxonomy": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/poshmark.CategoryTaxonomyEntry"
+          },
+          "type": "array"
+        },
+        "id": {
+          "example": "000e8975d97b4e80ef00a955",
+          "type": "string"
+        },
+        "name": {
+          "example": "Women",
+          "type": "string"
+        },
+        "path": {
+          "description": "Path is the exact value the category endpoint's path parameter\nexpects for browsing the department itself, e.g. \"Women\".",
+          "example": "Women",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.Listing": {
+      "properties": {
+        "brand": {
+          "description": "Brand name of the item.",
+          "example": "FARM Rio",
+          "type": "string"
+        },
+        "category": {
+          "description": "Poshmark category of the item, for example `Shorts`.",
+          "example": "Shorts",
+          "type": "string"
+        },
+        "colors": {
+          "description": "Colors the seller selected for the item.",
+          "example": [
+            "Red",
+            "Yellow"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "comment_count": {
+          "description": "Number of comments on the listing.",
+          "example": 4,
+          "type": "integer"
+        },
+        "condition": {
+          "description": "Item condition code set by the seller, for example `nwt` for new with tags.",
+          "example": "nwt",
+          "type": "string"
+        },
+        "cover_shot": {
+          "description": "URL of the listing's cover photo.",
+          "example": "https://di2ponv0v5otw.cloudfront.net/posts/2026/06/27/6a3fed1de9c77df92e2c0cc6/s_6a3fed24bd4ce3ff762126e5.jpg",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Time the listing was created, in ISO 8601 with a UTC offset.",
+          "example": "2026-06-27T08:32:58-07:00",
+          "type": "string"
+        },
+        "department": {
+          "description": "Poshmark department of the item, for example `Women`.",
+          "example": "Women",
+          "type": "string"
+        },
+        "description": {
+          "description": "Seller's description of the item. Set on the listing detail response.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-search.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "first_available_at": {
+          "description": "Time the listing first became available for sale, as Poshmark reports it.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Poshmark listing id. Use it with the listing endpoint.",
+          "example": "6a3fed1de9c77df92e2c0cc6",
+          "type": "string"
+        },
+        "inventory_status": {
+          "description": "Availability status of the item, for example `available`.",
+          "example": "available",
+          "type": "string"
+        },
+        "like_count": {
+          "description": "Number of members who liked the listing.",
+          "example": 111,
+          "type": "integer"
+        },
+        "original_price": {
+          "description": "Original retail price the seller entered for the item.",
+          "example": 95,
+          "type": "number"
+        },
+        "pictures": {
+          "description": "URLs of all photos on the listing. Set on the listing detail response.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "description": "Current asking price of the listing.",
+          "example": 55,
+          "type": "number"
+        },
+        "quantity_available": {
+          "description": "Total number of units still available across all sizes.",
+          "example": 1,
+          "type": "integer"
+        },
+        "seller_display_handle": {
+          "description": "Display handle of the seller who posted the listing.",
+          "example": "maltimar",
+          "type": "string"
+        },
+        "seller_full_name": {
+          "description": "Display name of the seller who posted the listing.",
+          "example": "Mary Altimar",
+          "type": "string"
+        },
+        "seller_picture_url": {
+          "description": "Profile picture URL of the seller who posted the listing.",
+          "type": "string"
+        },
+        "seller_username": {
+          "description": "Username of the seller who posted the listing.",
+          "example": "maltimar",
+          "type": "string"
+        },
+        "share_count": {
+          "description": "Number of times the listing was shared.",
+          "example": 13,
+          "type": "integer"
+        },
+        "size": {
+          "description": "Size of the item as entered by the seller.",
+          "example": "S",
+          "type": "string"
+        },
+        "status": {
+          "description": "Publication status of the listing, for example `published`.",
+          "example": "published",
+          "type": "string"
+        },
+        "title": {
+          "description": "Listing title as shown on Poshmark.",
+          "example": "NWT Farm Rio Shorts",
+          "type": "string"
+        },
+        "url": {
+          "description": "Poshmark page URL of the listing.",
+          "example": "https://poshmark.com/listing/6a3fed1de9c77df92e2c0cc6",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.ListingResponse": {
+      "properties": {
+        "brand": {
+          "description": "Brand name of the item.",
+          "example": "FARM Rio",
+          "type": "string"
+        },
+        "category": {
+          "description": "Poshmark category of the item, for example `Shorts`.",
+          "example": "Shorts",
+          "type": "string"
+        },
+        "colors": {
+          "description": "Colors the seller selected for the item.",
+          "example": [
+            "Red",
+            "Yellow"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "comment_count": {
+          "description": "Number of comments on the listing.",
+          "example": 4,
+          "type": "integer"
+        },
+        "comments": {
+          "description": "Public comments on the listing.",
+          "items": {
+            "$ref": "#/definitions/poshmark.Comment"
+          },
+          "type": "array"
+        },
+        "condition": {
+          "description": "Item condition code set by the seller, for example `nwt` for new with tags.",
+          "example": "nwt",
+          "type": "string"
+        },
+        "cover_shot": {
+          "description": "URL of the listing's cover photo.",
+          "example": "https://di2ponv0v5otw.cloudfront.net/posts/2026/06/27/6a3fed1de9c77df92e2c0cc6/s_6a3fed24bd4ce3ff762126e5.jpg",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "Time the listing was created, in ISO 8601 with a UTC offset.",
+          "example": "2026-06-27T08:32:58-07:00",
+          "type": "string"
+        },
+        "department": {
+          "description": "Poshmark department of the item, for example `Women`.",
+          "example": "Women",
+          "type": "string"
+        },
+        "description": {
+          "description": "Seller's description of the item. Set on the listing detail response.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-listing.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "first_available_at": {
+          "description": "Time the listing first became available for sale, as Poshmark reports it.",
+          "type": "string"
+        },
+        "id": {
+          "description": "Poshmark listing id. Use it with the listing endpoint.",
+          "example": "6a3fed1de9c77df92e2c0cc6",
+          "type": "string"
+        },
+        "inventory_status": {
+          "description": "Availability status of the item, for example `available`.",
+          "example": "available",
+          "type": "string"
+        },
+        "like_count": {
+          "description": "Number of members who liked the listing.",
+          "example": 111,
+          "type": "integer"
+        },
+        "original_price": {
+          "description": "Original retail price the seller entered for the item.",
+          "example": 95,
+          "type": "number"
+        },
+        "pictures": {
+          "description": "URLs of all photos on the listing. Set on the listing detail response.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "description": "Current asking price of the listing.",
+          "example": 55,
+          "type": "number"
+        },
+        "quantity_available": {
+          "description": "Total number of units still available across all sizes.",
+          "example": 1,
+          "type": "integer"
+        },
+        "seller": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/poshmark.Seller"
+            }
+          ],
+          "description": "Public profile of the seller. Omitted when Poshmark's page does not include it."
+        },
+        "seller_display_handle": {
+          "description": "Display handle of the seller who posted the listing.",
+          "example": "maltimar",
+          "type": "string"
+        },
+        "seller_full_name": {
+          "description": "Display name of the seller who posted the listing.",
+          "example": "Mary Altimar",
+          "type": "string"
+        },
+        "seller_picture_url": {
+          "description": "Profile picture URL of the seller who posted the listing.",
+          "type": "string"
+        },
+        "seller_username": {
+          "description": "Username of the seller who posted the listing.",
+          "example": "maltimar",
+          "type": "string"
+        },
+        "share_count": {
+          "description": "Number of times the listing was shared.",
+          "example": 13,
+          "type": "integer"
+        },
+        "similar_listings": {
+          "description": "Similar listings Poshmark shows on the same page. Omitted when the page has none.",
+          "items": {
+            "$ref": "#/definitions/poshmark.Listing"
+          },
+          "type": "array"
+        },
+        "size": {
+          "description": "Size of the item as entered by the seller.",
+          "example": "S",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "URL the data was read from.",
+          "type": "string"
+        },
+        "status": {
+          "description": "Publication status of the listing, for example `published`.",
+          "example": "published",
+          "type": "string"
+        },
+        "title": {
+          "description": "Listing title as shown on Poshmark.",
+          "example": "NWT Farm Rio Shorts",
+          "type": "string"
+        },
+        "url": {
+          "description": "Poshmark page URL of the listing.",
+          "example": "https://poshmark.com/listing/6a3fed1de9c77df92e2c0cc6",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.RatingBreakdown": {
+      "properties": {
+        "five_star": {
+          "description": "Number of 5-star ratings the seller received.",
+          "example": 355,
+          "type": "integer"
+        },
+        "four_star": {
+          "description": "Number of 4-star ratings the seller received.",
+          "example": 7,
+          "type": "integer"
+        },
+        "one_star": {
+          "description": "Number of 1-star ratings the seller received.",
+          "example": 1,
+          "type": "integer"
+        },
+        "three_star": {
+          "description": "Number of 3-star ratings the seller received.",
+          "example": 2,
+          "type": "integer"
+        },
+        "two_star": {
+          "description": "Number of 2-star ratings the seller received.",
+          "example": 3,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.SearchResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-search.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/poshmark.Listing"
+          },
+          "type": "array"
+        },
+        "next_max_id": {
+          "example": "ENC_eyJtYXhfaWRzIjpbNDksMSwxXSwicGFnZV9udW0iOjIsInBhZ2VfZ3JvdXBfaWQiOiI2YTcyZTE3OTI1MzYyMTUzMDNhMmVmMWEifQ",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 120000,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.Seller": {
+      "properties": {
+        "cover_shot_url": {
+          "description": "URL of the seller's closet cover image.",
+          "type": "string"
+        },
+        "display_handle": {
+          "description": "Seller's display handle on Poshmark.",
+          "example": "maltimar",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-closet.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "followers": {
+          "description": "Number of members following the seller.",
+          "example": 9096,
+          "type": "integer"
+        },
+        "following": {
+          "description": "Number of members the seller follows.",
+          "example": 89,
+          "type": "integer"
+        },
+        "full_name": {
+          "description": "Seller's display name.",
+          "example": "Mary Altimar",
+          "type": "string"
+        },
+        "id": {
+          "description": "Poshmark user id of the seller.",
+          "example": "5a4f84cb7d70fb0f0f05a37f",
+          "type": "string"
+        },
+        "items_sold_display": {
+          "description": "Items sold as Poshmark displays it, for example `500+`.",
+          "example": "500+",
+          "type": "string"
+        },
+        "last_active_at": {
+          "description": "Time the seller was last active, in ISO 8601 with a UTC offset.",
+          "example": "2026-08-04T19:52:16-07:00",
+          "type": "string"
+        },
+        "member_since": {
+          "description": "Time the seller joined Poshmark, in ISO 8601 with a UTC offset.",
+          "example": "2018-01-05T05:59:39-08:00",
+          "type": "string"
+        },
+        "orders_shipped": {
+          "description": "Number of orders the seller has shipped.",
+          "example": 522,
+          "type": "integer"
+        },
+        "picture_url": {
+          "description": "URL of the seller's profile picture.",
+          "example": "https://di2ponv0v5otw.cloudfront.net/users/2018/04/23/5a4f84cb7d70fb0f0f05a37f/t_5ade0fdbd0492dff500c741a.jpg",
+          "type": "string"
+        },
+        "posts_count": {
+          "description": "Number of listings the seller has posted.",
+          "example": 698,
+          "type": "integer"
+        },
+        "rating_average": {
+          "description": "Average of the seller's star ratings, rounded to two decimals. Omitted when the seller has no ratings.",
+          "example": 4.93,
+          "type": "number"
+        },
+        "rating_breakdown": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/poshmark.RatingBreakdown"
+            }
+          ],
+          "description": "Number of ratings the seller received at each star level."
+        },
+        "rating_count": {
+          "description": "Total number of ratings the seller received.",
+          "example": 368,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Poshmark closet URL of the seller.",
+          "example": "https://poshmark.com/closet/maltimar",
+          "type": "string"
+        },
+        "username": {
+          "description": "Seller's Poshmark username, as used in the closet URL.",
+          "example": "maltimar",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.TrendResponse": {
+      "properties": {
+        "cover_shot": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this API does not model as a named field (see docs/poshmark-trend.md \"Extras\").\nIt mirrors the upstream shape, holds only the unmodelled keys, and is omitted when there are none.",
+          "type": "object"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "listings": {
+          "items": {
+            "$ref": "#/definitions/poshmark.Listing"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Vintage Celine Handbags",
+          "type": "string"
+        },
+        "next_max_id": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 5000,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.brandsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/poshmark.BrandsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/poshmark.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "poshmark.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/poshmark.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/poshmark/brand/{name}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of Poshmark listings for a given brand name (e.g. Nike), the same browsing view as Poshmark's own brand pages. Pass a previous response's next_max_id back as max_id to fetch the next page.",
+        "operationId": "poshmark-brand",
+        "parameters": [
+          {
+            "description": "Poshmark brand name, matching the path segment of a /brand/{name} URL",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "type": "string",
+            "x-example": "Nike"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/poshmark.BrandResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse Poshmark listings by brand",
+        "tags": [
+          "poshmark"
+        ]
+      }
+    },
+    "/poshmark/brands": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Poshmark's full brand directory: every brand Poshmark recognizes (name, slug, logo, known aliases), not just brands with active listings for a given search or category filter. Useful for resolving a brand name to the exact value the brand/search filters expect.",
+        "operationId": "poshmark-brands",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/poshmark.brandsResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the full Poshmark brand directory",
+        "tags": [
+          "poshmark"
+        ]
+      }
+    },
+    "/poshmark/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Poshmark's full department/category browse taxonomy (e.g. Women > Shoes, Men > Jackets & Coats). Each entry's path resolves directly against the category endpoint. This is reference data that changes rarely, so responses are cached.",
+        "operationId": "poshmark-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/poshmark.categoriesResponseDoc"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Poshmark department/category browse taxonomy",
+        "tags": [
+          "poshmark"
+        ]
+      }
+    },
+    "/poshmark/category/{path}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of Poshmark listings for a given category path (e.g. Women-Shoes, Men-Shirts), the same browsing view as Poshmark's own category pages. Pass a previous response's next_max_id back as max_id to fetch the next page.",
+        "operationId": "poshmark-category",
+        "parameters": [
+          {
+            "description": "Poshmark category path segment, e.g. Women-Shoes, Men-Shirts",
+            "in": "path",
+            "name": "path",
+            "required": true,
+            "type": "string",
+            "x-example": "Women-Shoes"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/poshmark.CategoryResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse Poshmark listings by category",
+        "tags": [
+          "poshmark"
+        ]
+      }
+    },
+    "/poshmark/closet/{username}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Poshmark closet (seller storefront) page: the seller's public profile and reputation stats (followers, ratings, items sold) plus a first page of their currently available listings and total listing count. Pass a previous response's next_max_id back as max_id to fetch the next page of listings; paginated responses omit the seller profile, so fetch without max_id first to get seller fields.",
+        "operationId": "poshmark-closet",
+        "parameters": [
+          {
+            "description": "Poshmark seller username, the path segment of a /closet/{username} URL",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "maltimar"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/poshmark.ClosetResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Poshmark seller closet (storefront)",
+        "tags": [
+          "poshmark"
+        ]
+      }
+    },
+    "/poshmark/listing/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a Poshmark item-detail page: the full listing (description, all photos, size/brand/condition, inventory), its seller's profile, public comments, and similar listings Poshmark itself surfaces on the same page.",
+        "operationId": "poshmark-listing",
+        "parameters": [
+          {
+            "description": "Poshmark listing id, the trailing id segment of a /listing/{slug}-{id} URL",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "6a3fed1de9c77df92e2c0cc6"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/poshmark.ListingResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Poshmark listing detail",
+        "tags": [
+          "poshmark"
+        ]
+      }
+    },
+    "/poshmark/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Searches Poshmark for clothing, shoes, and accessory listings, returning listing summaries (title, price, brand, size, condition, seller, images) plus the total matching count and an opaque pagination cursor. Pass a previous response's next_max_id back as max_id to fetch the next page.",
+        "operationId": "poshmark-search",
+        "parameters": [
+          {
+            "description": "Free-text keyword search",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "nike jacket"
+          },
+          {
+            "description": "Department filter, e.g. Women, Men, Kids",
+            "in": "query",
+            "name": "department",
+            "type": "string",
+            "x-example": "Men"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Size filter, repeatable (size=M&size=L matches either), using the size labels listings carry (XS, S, M, L, XL, OS, 6, 10). An unknown label matches nothing. Applies to the first page and to max_id pages",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "size",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Price range in whole dollars as min-max, repeatable (price=0-25&price=25-50). First page only: with max_id it returns 400 because the pagination API ignores price",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "price",
+            "type": "array"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/poshmark.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Poshmark listings",
+        "tags": [
+          "poshmark"
+        ]
+      }
+    },
+    "/poshmark/trend/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of Poshmark listings for a curated trend/showroom collection (e.g. \"Vintage Celine Handbags\"), the same browsing view as Poshmark's own trend pages. Pass a previous response's next_max_id back as max_id to fetch the next page.",
+        "operationId": "poshmark-trend",
+        "parameters": [
+          {
+            "description": "Poshmark trend/showroom id, the trailing id segment of a /trend/{slug}-{id} URL",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "964e80193927e69b518f631b"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_max_id. Omit for the first page",
+            "in": "query",
+            "name": "max_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/poshmark.TrendResponse"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse a Poshmark trend/showroom collection",
+        "tags": [
+          "poshmark"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "poshmark"
+    }
+  ]
+}
